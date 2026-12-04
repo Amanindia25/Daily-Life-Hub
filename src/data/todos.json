@@ -1,0 +1,26 @@
+[
+  {
+    "id": "seed-1",
+    "title": "Welcome! Tap the circle to mark a todo as completed",
+    "dueDate": "2026-12-03",
+    "completed": false,
+    "createdAt": "2026-12-03T09:00:00.000Z",
+    "updatedAt": "2026-12-03T09:00:00.000Z"
+  },
+  {
+    "id": "seed-2",
+    "title": "Tap the speaker icon to hear this todo read aloud",
+    "dueDate": "2026-12-04",
+    "completed": false,
+    "createdAt": "2026-12-03T09:01:00.000Z",
+    "updatedAt": "2026-12-03T09:01:00.000Z"
+  },
+  {
+    "id": "seed-3",
+    "title": "Try adding a todo with the microphone",
+    "dueDate": "2026-12-01",
+    "completed": true,
+    "createdAt": "2026-12-01T09:02:00.000Z",
+    "updatedAt": "2026-12-01T09:02:00.000Z"
+  }
+]
