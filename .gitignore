@@ -36,6 +36,12 @@ yarn-error.*
 # typescript
 *.tsbuildinfo
 
-# generated native folders
-/ios
-/android
+# Native Android/iOS folders that `expo prebuild` / `expo run:*` generate inside
+# the Expo app. They are rebuilt from app.json, so they are not committed.
+client/mobile/android/
+client/mobile/ios/
+
+# server runtime data and env
+server/data/
+server/.env
+client/mobile/.env

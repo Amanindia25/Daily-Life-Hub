@@ -1,0 +1,73 @@
+{
+  "expo": {
+    "name": "Daily Life Hub",
+    "slug": "bsictools",
+    "scheme": "todoapp",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.todoapp.mobile",
+      "infoPlist": {
+        "NSSpeechRecognitionUsageDescription": "Allow Daily Life Hub to convert your speech into todo text.",
+        "NSMicrophoneUsageDescription": "Allow Daily Life Hub to use the microphone so you can add todos by voice."
+      }
+    },
+    "android": {
+      "package": "com.todoapp.mobile",
+      "softwareKeyboardLayoutMode": "resize",
+      "adaptiveIcon": {
+        "backgroundColor": "#6C5CE7",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.POST_NOTIFICATIONS",
+        "android.permission.SCHEDULE_EXACT_ALARM",
+        "android.permission.VIBRATE",
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
+      ]
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "Allow Daily Life Hub to use the microphone so you can add todos by voice.",
+          "speechRecognitionPermission": "Allow Daily Life Hub to convert your speech into todo text."
+        }
+      ],
+      [
+        "expo-notifications",
+        {
+          "color": "#6C5CE7",
+          "sounds": [
+            "./assets/sounds/classic.wav",
+            "./assets/sounds/chime.wav",
+            "./assets/sounds/digital.wav",
+            "./assets/sounds/gentle.wav",
+            "./assets/sounds/siren.wav"
+          ]
+        }
+      ],
+      "@react-native-community/datetimepicker",
+      "expo-font",
+      "expo-audio",
+      "expo-secure-store"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "d3de46c3-3c76-4015-b5a4-d55a2bfbc814"
+      }
+    },
+    "owner": "amankumarsinghindia"
+  }
+}
