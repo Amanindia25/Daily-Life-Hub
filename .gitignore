@@ -43,5 +43,6 @@ client/mobile/ios/
 
 # server runtime data and env
 server/data/
+server/dist/
 server/.env
 client/mobile/.env
