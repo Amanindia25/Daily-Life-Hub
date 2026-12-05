@@ -12,7 +12,8 @@
     "dev": "node --env-file-if-exists=.env --watch --import tsx src/server.ts",
     "build": "tsc",
     "start": "node --env-file-if-exists=.env dist/server.js",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit && tsc --noEmit -p scripts",
+    "tunnel": "node --env-file-if-exists=.env --import tsx scripts/tunnel.ts"
   },
   "dependencies": {
     "express": "^5.3.0",

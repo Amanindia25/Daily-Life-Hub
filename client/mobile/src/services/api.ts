@@ -46,6 +46,8 @@ async function request<T>(path: string, { method = 'GET', body, token }: Request
       method,
       headers: {
         'Content-Type': 'application/json',
+        // Skips ngrok's free-plan warning page when the API runs behind `npm run tunnel`.
+        'ngrok-skip-browser-warning': '1',
         ...(token ? { Authorization: `Bearer ${token}` } : {}),
       },
       body: body === undefined ? undefined : JSON.stringify(body),
@@ -60,7 +62,13 @@ async function request<T>(path: string, { method = 'GET', body, token }: Request
   if (response.status === 204) return null as T;
   const data: unknown = await response.json().catch(() => null);
   if (!response.ok) {
-    throw new ApiError(errorMessage(data) || `Request failed (${response.status})`, response.status);
+    // 502-504 without our JSON error body come from a proxy (e.g. ngrok) while
+    // the server is down or restarting.
+    const fallback =
+      response.status >= 502 && response.status <= 504
+        ? 'The server is not responding right now. Please try again in a moment.'
+        : `Request failed (${response.status})`;
+    throw new ApiError(errorMessage(data) || fallback, response.status);
   }
   // The server's JSON is trusted to match the endpoint's documented shape.
   return data as T;

@@ -1,0 +1,9 @@
+{
+  // Dev scripts (run with tsx, never compiled): same settings as the server.
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "noEmit": true
+  },
+  "include": ["."]
+}
